@@ -150,3 +150,4 @@ E:\2\back\aspnet\Projecte1\RefugiAPI\obj\Debug\net10.0\refint\RefugiAPI.dll
 E:\2\back\aspnet\Projecte1\RefugiAPI\obj\Debug\net10.0\RefugiAPI.pdb
 E:\2\back\aspnet\Projecte1\RefugiAPI\obj\Debug\net10.0\RefugiAPI.genruntimeconfig.cache
 E:\2\back\aspnet\Projecte1\RefugiAPI\obj\Debug\net10.0\ref\RefugiAPI.dll
+E:\2\back\aspnet\Projecte1\RefugiAPI\obj\Debug\net10.0\RefugiAPI.sourcelink.json

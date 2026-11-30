@@ -26,4 +26,22 @@ public class AnimalController : ControllerBase
     {
         return await _animalService.GetAnimal(id);
     }
+    
+    [HttpGet("disponibles/{especie}")]
+    public async Task<IActionResult> GetDisponibles(string especie)
+    {
+        return await _animalService.GetDisponibles(especie);
+    } 
+    
+    [HttpGet("xip/{codi}")]
+    public async Task<IActionResult> GetByCodi(string codi)
+    {
+        return await _animalService.GetByCodi(codi);
+    }
+    
+    [HttpGet("cerca")]
+    public async Task<IActionResult> GetByName([FromQuery] string text)
+    {
+        return await _animalService.GetByName(text);
+    }
 }

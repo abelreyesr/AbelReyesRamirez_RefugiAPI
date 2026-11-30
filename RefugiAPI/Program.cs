@@ -39,6 +39,7 @@ builder.Services.AddControllers().AddJsonOptions(o =>
 builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<AnimalService>();   // un per servei (bloc 2)
+builder.Services.AddScoped<AdoptantService>(); 
 
 // Text de la URL -> enum
 

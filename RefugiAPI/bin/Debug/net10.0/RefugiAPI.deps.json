@@ -13,7 +13,8 @@
           "Microsoft.EntityFrameworkCore.Proxies": "10.0.15",
           "Microsoft.EntityFrameworkCore.Sqlite": "10.0.15",
           "Microsoft.EntityFrameworkCore.Tools": "10.0.15",
-          "Swashbuckle.AspNetCore": "10.3.1"
+          "Swashbuckle.AspNetCore": "10.3.1",
+          "Swashbuckle.AspNetCore.SwaggerUI": "10.3.1"
         },
         "runtime": {
           "RefugiAPI.dll": {}

@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RefugiAPI.Data;
+using RefugiAPI.DTOs;
 using RefugiAPI.Models;
 
 namespace RefugiAPI.Services;
@@ -15,7 +16,7 @@ public class AnimalService
     }
  
     public async Task<IActionResult> GetAnimal(int id)
-    {
+    { 
         Animal? a = await _context.Animals.FindAsync(id);
         if (a == null)
         {
@@ -68,5 +69,52 @@ public class AnimalService
             .ToListAsync();
 
         return new OkObjectResult(animals);
+    }
+
+    public async Task<IActionResult> CrearAnimal(AnimalDTO dto)
+    {
+        // si el DTO no compleix les anotacions, el controller ja retorna 400 sol
+        if (await _context.Animals.AnyAsync(a => a.Xip.Codi == dto.CodiXip))
+        {
+            return new ConflictObjectResult($"Ja hi ha un animal amb el xip {dto.CodiXip}");  // 409
+        }
+
+        if (!Enum.TryParse(dto.Especie, true, out Especie especie))
+        {
+            return new BadRequestObjectResult($"L'espècie {dto.Especie} no existeix");     // 400
+        }
+
+        Animal nou = new Animal
+        {
+            Nom = dto.Nom,
+            Especie = especie,
+            EsFemella = dto.EsFemella,
+            DataNaixement = dto.DataNaixement,
+            Pes = dto.Pes,
+            Xip = new Xip{Codi = dto.CodiXip}
+        };
+        _context.Animals.Add(nou);
+        await _context.SaveChangesAsync();
+        return new ObjectResult(nou) { StatusCode = 201 };                        // 201
+    }
+
+    public async Task<IActionResult> DeleteById(int id)
+    {
+        Animal? a = await _context.Animals.FindAsync(id);
+        if (a == null)
+        {
+            return new NotFoundObjectResult($"No existeix cap animal amb l'id {id}");  // 404
+        }
+        if (a.EstaAdoptat)
+        {
+            return new ConflictObjectResult("No es pot esborrar un animal que estigui adoptat");  // 409
+        }
+        if (a.Cries.Count > 0)
+        {
+            return new ConflictObjectResult("No es pot esborrar un animal que tingui cries");  // 409
+        }
+        _context.Animals.Remove(a);
+        await _context.SaveChangesAsync();             // sense això retorna 204 però no esborra
+        return new NoContentResult();                  // 204, sense body
     }
 }

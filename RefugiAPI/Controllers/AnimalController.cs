@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using RefugiAPI.DTOs;
 using RefugiAPI.Models;
 using RefugiAPI.Services;
 
@@ -21,7 +22,7 @@ public class AnimalController : ControllerBase
         return await _animalService.GetAnimals();
     }
     
-    [HttpGet("{id}")]
+    [HttpGet("{id:int}")]
     public async Task<IActionResult> GetAnimal(int id)
     {
         return await _animalService.GetAnimal(id);
@@ -43,5 +44,17 @@ public class AnimalController : ControllerBase
     public async Task<IActionResult> GetByName([FromQuery] string text)
     {
         return await _animalService.GetByName(text);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CrearAnimal(AnimalDTO dto)
+    {
+        return await _animalService.CrearAnimal(dto);
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> DeleteById(int id)
+    {
+        return await _animalService.DeleteById(id);
     }
 }

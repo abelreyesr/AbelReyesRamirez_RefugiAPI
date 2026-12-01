@@ -114,6 +114,7 @@ public class AnimalService
             return new ConflictObjectResult("No es pot esborrar un animal que tingui cries");  // 409
         }
         _context.Animals.Remove(a);
+        _context.Xips.Remove(a.Xip);
         await _context.SaveChangesAsync();             // sense això retorna 204 però no esborra
         return new NoContentResult();                  // 204, sense body
     }

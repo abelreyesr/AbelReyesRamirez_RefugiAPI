@@ -19,6 +19,11 @@ public class AdoptantController : ControllerBase
     public async Task<IActionResult> GetDisponibles(string dni)
     {
         return await _adoptantService.GetAnimals(dni);
-    } 
+    }
 
+    [HttpPut("{dni}/adopta/{codiXip}")]
+    public async Task<IActionResult> Adoptar(string dni, string codiXip)
+    {
+        return await _adoptantService.Adoptar(dni, codiXip);
+    }
 }

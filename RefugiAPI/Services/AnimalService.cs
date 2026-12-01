@@ -118,4 +118,32 @@ public class AnimalService
         await _context.SaveChangesAsync();             // sense això retorna 204 però no esborra
         return new NoContentResult();                  // 204, sense body
     }
+
+    public async Task<IActionResult> CanviarDades(int id, string? nom, double? pes)
+    {
+        Animal? a = await _context.Animals.FindAsync(id);
+        if (a == null)
+        {
+            return new NotFoundObjectResult($"No existeix l'animal {id}");  // 404
+        }
+
+        if (nom == null && pes == null)
+        {
+            return new NotFoundObjectResult($"No s'ha assignat cap parametre");  // 404
+        }
+        
+        if (nom != null)
+        {
+            a.Nom = nom;
+        }
+
+        if (pes != null)
+        {
+            a.Pes = (double)pes;
+        }
+
+        await _context.SaveChangesAsync();
+        
+        return new OkObjectResult(a);  // 200 + JSON
+    }
 }

@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Runtime.CompilerServices;
+using Microsoft.AspNetCore.Mvc;
 using RefugiAPI.DTOs;
 using RefugiAPI.Models;
 using RefugiAPI.Services;
@@ -56,5 +58,11 @@ public class AnimalController : ControllerBase
     public async Task<IActionResult> DeleteById(int id)
     {
         return await _animalService.DeleteById(id);
+    }
+    
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> CanviarDades(int id, [FromQuery] string? nom, [FromQuery, Range(0.1, 100)] double? pes)
+    {
+        return await _animalService.CanviarDades(id, nom, pes);
     }
 }

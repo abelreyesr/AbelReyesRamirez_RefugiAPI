@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RefugiAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+07ff4f2ba1f90e4597c6ef9f81dbdffae7882978")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+83c407e8eb2d13f2666133aaf7870bfdc886f34d")]
 [assembly: System.Reflection.AssemblyProductAttribute("RefugiAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RefugiAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
